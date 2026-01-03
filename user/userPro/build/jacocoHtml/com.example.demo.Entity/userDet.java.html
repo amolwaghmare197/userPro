@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>userDet.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">userPro</a> &gt; <a href="index.source.html" class="el_package">com.example.demo.Entity</a> &gt; <span class="el_source">userDet.java</span></div><h1>userDet.java</h1><pre class="source lang-java linenums">package com.example.demo.Entity;
+
+import com.example.demo.Model.Hotel;
+import com.example.demo.Model.Rating;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+public class userDet {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String email;
+    private String contactNumber;
+    private String password;
+
+<span class="fc" id="L21">    public userDet(Long id, String password, String contactNumber, String email, String name) {</span>
+<span class="fc" id="L22">        this.id = id;</span>
+<span class="fc" id="L23">        this.password = password;</span>
+<span class="fc" id="L24">        this.contactNumber = contactNumber;</span>
+<span class="fc" id="L25">        this.email = email;</span>
+<span class="fc" id="L26">        this.name = name;</span>
+<span class="fc" id="L27">    }</span>
+
+    // References to Rating and Hotel indirectly
+<span class="pc" id="L30">    @Transient</span>
+    private List&lt;Hotel&gt; hotels = new ArrayList&lt;&gt;();  // fetched from Rating service
+
+
+<span class="nc" id="L34">    public userDet(Long id, String name, String email, String contactNumber, String password, List&lt;Hotel&gt; hotels) {</span>
+<span class="nc" id="L35">        this.id = id;</span>
+<span class="nc" id="L36">        this.name = name;</span>
+<span class="nc" id="L37">        this.email = email;</span>
+<span class="nc" id="L38">        this.contactNumber = contactNumber;</span>
+<span class="nc" id="L39">        this.password = password;</span>
+<span class="nc" id="L40">        this.hotels = hotels;</span>
+<span class="nc" id="L41">    }</span>
+
+<span class="nc" id="L43">    public userDet() {</span>
+<span class="nc" id="L44">    }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L48">        return &quot;userDet{&quot; +</span>
+                &quot;id=&quot; + id +
+                &quot;, name='&quot; + name + '\'' +
+                &quot;, email='&quot; + email + '\'' +
+                &quot;, contactNumber='&quot; + contactNumber + '\'' +
+                &quot;, password='&quot; + password + '\'' +
+                &quot;, hotels=&quot; + hotels +
+                '}';
+    }
+
+    public Long getId() {
+<span class="fc" id="L59">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="nc" id="L63">        this.id = id;</span>
+<span class="nc" id="L64">    }</span>
+
+    public String getEmail() {
+<span class="fc" id="L67">        return email;</span>
+    }
+
+    public void setEmail(String email) {
+<span class="nc" id="L71">        this.email = email;</span>
+<span class="nc" id="L72">    }</span>
+
+    public String getContactNumber() {
+<span class="nc" id="L75">        return contactNumber;</span>
+    }
+
+    public void setContactNumber(String contactNumber) {
+<span class="nc" id="L79">        this.contactNumber = contactNumber;</span>
+<span class="nc" id="L80">    }</span>
+
+    public String getPassword() {
+<span class="nc" id="L83">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="nc" id="L87">        this.password = password;</span>
+<span class="nc" id="L88">    }</span>
+
+    public List&lt;Hotel&gt; getHotels() {
+<span class="nc" id="L91">        return hotels;</span>
+    }
+
+    public void setHotels(List&lt;Hotel&gt; hotels) {
+<span class="nc" id="L95">        this.hotels = hotels;</span>
+<span class="nc" id="L96">    }</span>
+
+    public String getName() {
+<span class="nc" id="L99">        return name;</span>
+    }
+
+    public void setName(String name) {
+<span class="nc" id="L103">        this.name = name;</span>
+<span class="nc" id="L104">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

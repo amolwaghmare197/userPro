@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Rating.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">userPro</a> &gt; <a href="index.source.html" class="el_package">com.example.demo.Model</a> &gt; <span class="el_source">Rating.java</span></div><h1>Rating.java</h1><pre class="source lang-java linenums">package com.example.demo.Model;
+
+import jakarta.persistence.Transient;
+
+public class Rating {
+    private int ratingId;
+    private int userId;   // reference to User
+    private int hotelId;  // reference to Hotel
+    private int rating;
+    private String feedback;
+
+    @Transient
+    private Hotel hotel;
+
+    public Hotel getHotel() {
+<span class="nc" id="L16">        return hotel;</span>
+    }
+
+    public void setHotel(Hotel hotel) {
+<span class="nc" id="L20">        this.hotel = hotel;</span>
+<span class="nc" id="L21">    }</span>
+
+    public int getRatingId() {
+<span class="nc" id="L24">        return ratingId;</span>
+    }
+
+    public void setRatingId(int ratingId) {
+<span class="nc" id="L28">        this.ratingId = ratingId;</span>
+<span class="nc" id="L29">    }</span>
+
+    public int getUserId() {
+<span class="nc" id="L32">        return userId;</span>
+    }
+
+    public void setUserId(int userId) {
+<span class="nc" id="L36">        this.userId = userId;</span>
+<span class="nc" id="L37">    }</span>
+
+    public int getHotelId() {
+<span class="nc" id="L40">        return hotelId;</span>
+    }
+
+    public void setHotelId(int hotelId) {
+<span class="nc" id="L44">        this.hotelId = hotelId;</span>
+<span class="nc" id="L45">    }</span>
+
+    public int getRating() {
+<span class="nc" id="L48">        return rating;</span>
+    }
+
+    public void setRating(int rating) {
+<span class="nc" id="L52">        this.rating = rating;</span>
+<span class="nc" id="L53">    }</span>
+
+    public String getFeedback() {
+<span class="nc" id="L56">        return feedback;</span>
+    }
+
+    public void setFeedback(String feedback) {
+<span class="nc" id="L60">        this.feedback = feedback;</span>
+<span class="nc" id="L61">    }</span>
+
+<span class="nc" id="L63">    public Rating(int ratingId, int userId, int hotelId, int rating, String feedback) {</span>
+<span class="nc" id="L64">        this.ratingId = ratingId;</span>
+<span class="nc" id="L65">        this.userId = userId;</span>
+<span class="nc" id="L66">        this.hotelId = hotelId;</span>
+<span class="nc" id="L67">        this.rating = rating;</span>
+<span class="nc" id="L68">        this.feedback = feedback;</span>
+<span class="nc" id="L69">    }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L73">        return &quot;Rating{&quot; +</span>
+                &quot;ratingId=&quot; + ratingId +
+                &quot;, userId=&quot; + userId +
+                &quot;, hotelId=&quot; + hotelId +
+                &quot;, rating=&quot; + rating +
+                &quot;, feedback='&quot; + feedback + '\'' +
+                '}';
+    }
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

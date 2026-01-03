@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">userPro</a> &gt; <a href="index.source.html" class="el_package">com.example.demo.Controller</a> &gt; <span class="el_source">UserController.java</span></div><h1>UserController.java</h1><pre class="source lang-java linenums">package com.example.demo.Controller;
+
+import com.example.demo.Component.JwtUtil;
+import com.example.demo.Constants.Appconstant;
+import com.example.demo.Entity.userDet;
+import com.example.demo.Model.*;
+import com.example.demo.Services.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+//@CrossOrigin(&quot;*&quot;)
+@RequestMapping(&quot;/users&quot;)
+<span class="nc" id="L23">public class UserController {</span>
+    @Autowired
+    private UserService service;
+
+    @Autowired
+    private RestTemplate rt;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @GetMapping
+    public List&lt;userDet&gt; getAll() {
+<span class="nc" id="L38">        return service.getAll();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public userDet getById(@PathVariable Long id) {
+<span class="nc" id="L43">        return service.getById(id);</span>
+    }
+
+    @PostMapping
+    public userDet create(@RequestBody userDet user) {
+
+<span class="nc" id="L49">        List&lt;userDet&gt; users = List.of(</span>
+<span class="nc" id="L50">                new userDet(1L, &quot;Aarav Mehta&quot;, &quot;aarav.mehta@example.com&quot;, &quot;9876543210&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L51">                new userDet(2L, &quot;Isha Sharma&quot;, &quot;isha.sharma@example.com&quot;, &quot;9123456780&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L52">                new userDet(3L, &quot;Rohan Verma&quot;, &quot;rohan.verma@example.com&quot;, &quot;9988776655&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L53">                new userDet(4L, &quot;Sneha Kapoor&quot;, &quot;sneha.kapoor@example.com&quot;, &quot;9012345678&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L54">                new userDet(5L, &quot;Aditya Singh&quot;, &quot;aditya.singh@example.com&quot;, &quot;9871234560&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L55">                new userDet(6L, &quot;Neha Joshi&quot;, &quot;neha.joshi@example.com&quot;, &quot;9765432109&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L56">                new userDet(7L, &quot;Karan Patel&quot;, &quot;karan.patel@example.com&quot;, &quot;9345678901&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L57">                new userDet(8L, &quot;Priya Nair&quot;, &quot;priya.nair@example.com&quot;, &quot;9456781230&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L58">                new userDet(9L, &quot;Rahul Das&quot;, &quot;rahul.das@example.com&quot;, &quot;9234567890&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L59">                new userDet(10L, &quot;Ananya Rao&quot;, &quot;ananya.rao@example.com&quot;, &quot;9567890123&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L60">                new userDet(11L, &quot;Vikram Jain&quot;, &quot;vikram.jain@example.com&quot;, &quot;9789012345&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L61">                new userDet(12L, &quot;Meera Kulkarni&quot;, &quot;meera.kulkarni@example.com&quot;, &quot;9654321098&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L62">                new userDet(13L, &quot;Arjun Reddy&quot;, &quot;arjun.reddy@example.com&quot;, &quot;9321098765&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L63">                new userDet(14L, &quot;Divya Bhatt&quot;, &quot;divya.bhatt@example.com&quot;, &quot;9478563210&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L64">                new userDet(15L, &quot;Siddharth Malhotra&quot;, &quot;siddharth.m@example.com&quot;, &quot;9012783456&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L65">                new userDet(16L, &quot;Kavya Menon&quot;, &quot;kavya.menon@example.com&quot;, &quot;9876123450&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L66">                new userDet(17L, &quot;Manish Goyal&quot;, &quot;manish.goyal@example.com&quot;, &quot;9345012789&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L67">                new userDet(18L, &quot;Ritika Sinha&quot;, &quot;ritika.sinha@example.com&quot;, &quot;9456123780&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L68">                new userDet(19L, &quot;Nikhil Bansal&quot;, &quot;nikhil.bansal@example.com&quot;, &quot;9234789012&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L69">                new userDet(20L, &quot;Tanya Desai&quot;, &quot;tanya.desai@example.com&quot;, &quot;9561237890&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L70">                new userDet(21L, &quot;Harsh Vardhan&quot;, &quot;harsh.v@example.com&quot;, &quot;9783456120&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L71">                new userDet(22L, &quot;Pooja Agarwal&quot;, &quot;pooja.agarwal@example.com&quot;, &quot;9650123789&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L72">                new userDet(23L, &quot;Yash Thakur&quot;, &quot;yash.thakur@example.com&quot;, &quot;9327890123&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L73">                new userDet(24L, &quot;Simran Kaur&quot;, &quot;simran.kaur@example.com&quot;, &quot;9471234567&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L74">                new userDet(25L, &quot;Amit Chauhan&quot;, &quot;amit.chauhan@example.com&quot;, &quot;9012347890&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L75">                new userDet(26L, &quot;Rhea D'Souza&quot;, &quot;rhea.dsouza@example.com&quot;, &quot;9876540123&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L76">                new userDet(27L, &quot;Varun Mishra&quot;, &quot;varun.mishra@example.com&quot;, &quot;9345671234&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L77">                new userDet(28L, &quot;Naina Gupta&quot;, &quot;naina.gupta@example.com&quot;, &quot;9456789012&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L78">                new userDet(29L, &quot;Abhishek Roy&quot;, &quot;abhishek.roy@example.com&quot;, &quot;9234560123&quot;, &quot;pass123&quot;),</span>
+<span class="nc" id="L79">                new userDet(30L, &quot;Shruti Saxena&quot;, &quot;shruti.saxena@example.com&quot;, &quot;9567893456&quot;, &quot;pass123&quot;)</span>
+        );
+
+<span class="nc bnc" id="L82" title="All 2 branches missed.">        for(userDet u: users){</span>
+<span class="nc" id="L83">            service.save(u);</span>
+<span class="nc" id="L84">        }</span>
+        //return service.save(user);
+<span class="nc" id="L86">        return null;</span>
+    }
+
+    @GetMapping(&quot;/getAllHotels&quot;)
+    public ResponseEntity getAllHotels(){
+<span class="nc" id="L91">        System.out.println(&quot;hit&quot;);</span>
+<span class="nc" id="L92">        List forObject = rt.getForObject(&quot;http://hotel/hotels/&quot;, List.class);</span>
+        //List&lt;Hotel&gt; allHotels = response.getBody();
+<span class="nc" id="L94">        return ResponseEntity.ok(forObject);</span>
+    }
+
+    //design a api so based on id , which hotels he give ratings
+    @GetMapping(&quot;/getAllHotelsAlongWithRating/{id}&quot;)
+    public ResponseEntity getReviewHotels(@PathVariable int id){
+<span class="nc" id="L100">        System.out.println(&quot;hit&quot;);</span>
+
+        //
+        //String url = Appconstant.RARINGURL+&quot;user/&quot;+ id;
+<span class="nc" id="L104">        String url = &quot;http://rating/reviews/user/&quot;+id;</span>
+//        System.out.println(url);
+//        List&lt;Rating&gt; getAllRatingFromUser = rt.getForObject(url, List.class);
+//        System.out.println(getAllRatingFromUser);
+
+<span class="nc" id="L109">        ResponseEntity&lt;List&lt;Rating&gt;&gt; response = rt.exchange(</span>
+                url,
+                HttpMethod.GET,
+                null,
+<span class="nc" id="L113">                new ParameterizedTypeReference&lt;List&lt;Rating&gt;&gt;() {}</span>
+        );
+<span class="nc" id="L115">        List&lt;Rating&gt; getAllRatingFromUser = response.getBody();</span>
+
+<span class="nc bnc" id="L117" title="All 2 branches missed.">        if(getAllRatingFromUser != null) {</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">            for (Rating r : getAllRatingFromUser) {</span>
+<span class="nc" id="L119">                String hotelUrl = Appconstant.HOTELURL + &quot;/getById/&quot; + r.getHotelId();</span>
+<span class="nc" id="L120">                Hotel hotel = rt.getForObject(hotelUrl, Hotel.class);</span>
+<span class="nc" id="L121">                r.setHotel(hotel);</span>
+<span class="nc" id="L122">                System.out.println(hotel);</span>
+<span class="nc" id="L123">            }</span>
+        }
+
+        //List forObject = rt.getForObject(Appconstant.HOTELURL, List.class);
+        //List&lt;Hotel&gt; allHotels = response.getBody();
+<span class="nc" id="L128">        return ResponseEntity.ok(getAllRatingFromUser);</span>
+    }
+
+    @GetMapping(&quot;/getAllHotelViaFiegn&quot;)
+    public List&lt;Hotel&gt; getAllHotelTestFie(){
+<span class="nc" id="L133">        return service.getAllHotelByFeign();</span>
+    }
+
+    @PostMapping(&quot;/reg&quot;)
+    public ResponseEntity&lt;?&gt; reg(@RequestBody RegisterRequest rg){
+        try {
+<span class="nc" id="L139">            service.registerUser(rg);</span>
+<span class="nc" id="L140">            return ResponseEntity.ok(&quot;User registered successfully&quot;);</span>
+<span class="nc" id="L141">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L142">            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());</span>
+        }
+    }
+
+    @PostMapping(&quot;/login&quot;)
+    public ResponseEntity&lt;?&gt; login(@RequestBody LoginRequest request) {
+<span class="nc" id="L148">        Optional&lt;userDet&gt; userOpt = service.getByEmail(request.getEmail());</span>
+
+<span class="nc bnc" id="L150" title="All 2 branches missed.">        if (userOpt.isEmpty()) {</span>
+<span class="nc" id="L151">            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(&quot;Invalid email or password&quot;);</span>
+        }
+
+<span class="nc" id="L154">        userDet user = userOpt.get();</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {</span>
+<span class="nc" id="L156">            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(&quot;Invalid email or password&quot;);</span>
+        }
+
+<span class="nc" id="L159">        String token = jwtUtil.generateToken(user.getEmail());</span>
+<span class="nc" id="L160">        return ResponseEntity.ok(new LoginResponse(token, &quot;Login successful&quot;));</span>
+    }
+
+
+
+}
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

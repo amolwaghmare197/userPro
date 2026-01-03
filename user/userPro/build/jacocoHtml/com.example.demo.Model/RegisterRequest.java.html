@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegisterRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">userPro</a> &gt; <a href="index.source.html" class="el_package">com.example.demo.Model</a> &gt; <span class="el_source">RegisterRequest.java</span></div><h1>RegisterRequest.java</h1><pre class="source lang-java linenums">package com.example.demo.Model;
+
+public class RegisterRequest {
+    private String name;
+    private String email;
+    private String phone;
+    private String password;
+
+<span class="nc" id="L9">    public RegisterRequest(String name, String email, String phone, String password) {</span>
+<span class="nc" id="L10">        this.name = name;</span>
+<span class="nc" id="L11">        this.email = email;</span>
+<span class="nc" id="L12">        this.phone = phone;</span>
+<span class="nc" id="L13">        this.password = password;</span>
+<span class="nc" id="L14">    }</span>
+
+<span class="nc" id="L16">    public RegisterRequest() {</span>
+<span class="nc" id="L17">    }</span>
+
+    public String getName() {
+<span class="nc" id="L20">        return name;</span>
+    }
+
+    public void setName(String name) {
+<span class="nc" id="L24">        this.name = name;</span>
+<span class="nc" id="L25">    }</span>
+
+    public String getEmail() {
+<span class="nc" id="L28">        return email;</span>
+    }
+
+    public void setEmail(String email) {
+<span class="nc" id="L32">        this.email = email;</span>
+<span class="nc" id="L33">    }</span>
+
+    public String getPhone() {
+<span class="nc" id="L36">        return phone;</span>
+    }
+
+    public void setPhone(String phone) {
+<span class="nc" id="L40">        this.phone = phone;</span>
+<span class="nc" id="L41">    }</span>
+
+    public String getPassword() {
+<span class="nc" id="L44">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="nc" id="L48">        this.password = password;</span>
+<span class="nc" id="L49">    }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L53">        return &quot;RegisterRequest{&quot; +</span>
+                &quot;name='&quot; + name + '\'' +
+                &quot;, email='&quot; + email + '\'' +
+                &quot;, phone='&quot; + phone + '\'' +
+                &quot;, password='&quot; + password + '\'' +
+                '}';
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
